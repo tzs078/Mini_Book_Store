@@ -1,0 +1,31 @@
+
+{% extends 'master/base.html' %}
+
+{% block body %}
+    <form method='POST'>
+        {% csrf_token %}
+  
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Book</label>
+   <select class="form-select" name="book" aria-label="Default select example">
+        
+        {% for i in or_data %}
+            <option value="{{i.id}}">{{i.book_name}}</option>
+        {% endfor %}
+            
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Quantity</label>
+    <input type="number" name='quantity' class="form-control" id="exampleInputPassword1">
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Total Price</label>
+    <input type="number" name='total_price' class="form-control" id="exampleInputPassword1">
+  </div>
+  
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock body %}

@@ -1,0 +1,34 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+<a href="{% url 'book_add' %}">book_add</a>
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>seller</th>
+            <th>category</th>
+            <th>book_name</th>
+            <th>price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+        {% for i in b_data %}
+            <tr>
+                <td>{{i.seller.username}}</td>
+                <td>{{i.category.category_name}}</td>
+                <td>{{i.book_name}}</td>
+                <td>{{i.price}}</td>
+            </tr>
+        {% endfor %}
+            
+    </tbody>
+
+</table>
+    
+{% endblock body %}
+    
+

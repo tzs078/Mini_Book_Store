@@ -1,0 +1,27 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+<a href="{% url 'category_add' %}">category_add</a>
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>category_name</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        
+        {% for i in c_data %}
+            <tr>
+                <td>{{i.category_name}}</td>
+            </tr>
+        {% endfor %}
+            
+    </tbody>
+
+</table>
+    
+{% endblock body %}
+    

@@ -1,38 +1,28 @@
-{% extends 'master/base.html' %}
-
-{% block body %}
-
-{% comment %} <a href="{% url 'order_add' %}">book_add</a> {% endcomment %}
+{% extends 'master/base.html' %} {% block body %} {% comment %}
+<a href="{% url 'order_add' %}">book_add</a> {% endcomment %}
 <table class="table">
+  <thead>
+    <tr>
+      <th>book</th>
+      <th>quantity</th>
+      <th>total_price</th>
+      <th>Action</th>
+    </tr>
+  </thead>
 
-    <thead>
-        <tr>
-            <th>customer</th>
-            <th>book</th>
-            <th>quantity</th>
-            <th>total_price</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        
-        {% for i in or_list %}
-            <tr>
-                <td>{{i.customer.username}}</td>
-                <td>{{i.book.book_name}}</td>
-                <td>{{i.quantity}}</td>
-                <td>{{i.total_price}}</td>
-                <td>
-                    <a href="{% url 'order_add' %}">Buy</a>
-                </td>
-            </tr>
-        {% endfor %}
-            
-    </tbody>
-
+  <tbody>
+    {% for i in or_list %}
+    <tr>
+      <td>{{i.book.book_name}}</td>
+      <td>{{i.quantity}}</td>
+      <td>{{i.total_price}}</td>
+      <td>
+        <a href="{% url 'order_update' i.id %}">Update</a>
+        <a href="{% url 'order_delete' i.id %}">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
 </table>
-    
-{% endblock body %}
-    
 
+{% endblock body %}

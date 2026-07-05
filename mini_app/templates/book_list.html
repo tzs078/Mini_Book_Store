@@ -2,15 +2,20 @@
 
 {% block body %}
 
-<a href="{% url 'book_add' %}">book_add</a>
+
+{% if request.user.role == 'Seller' %}
+<a href="{% url 'book_add' %}" class="btn btn-success">book_add</a>
+{% endif %}
+
 <table class="table">
 
     <thead>
         <tr>
-            <th>seller</th>
+            
             <th>category</th>
             <th>book_name</th>
             <th>price</th>
+            <th>Action</th>
         </tr>
     </thead>
 
@@ -18,10 +23,15 @@
         
         {% for i in b_data %}
             <tr>
-                <td>{{i.seller.username}}</td>
                 <td>{{i.category.category_name}}</td>
                 <td>{{i.book_name}}</td>
                 <td>{{i.price}}</td>
+
+                <td>
+                    {% if request.user.role == 'Customer' %}
+                        <a href="{% url 'order_add' i.id %}">Buy</a>
+                    {% endif %}
+                </td>
             </tr>
         {% endfor %}
             

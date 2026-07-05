@@ -1,0 +1,48 @@
+{% extends 'master/base.html' %}
+
+
+{% block body %}
+
+
+
+<h1>{{order_data.book.book_name}}</h1>
+
+
+<form method="POST">
+  {% csrf_token %}
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Book Name</label>
+    <input
+      type="text"
+      value="{{order_data.book.book_name}}"
+      readonly
+      class="form-control"
+      id="exampleInputPassword1"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label bg-dark text-light">Price</label>
+    <input
+      type="number"
+      value="{{order_data.book.price}}"
+      readonly
+      class="form-control bg-dark text-light"
+      id="exampleInputPassword1"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Quantity</label>
+    <input
+      type="number"
+      name="quantity"
+      value="{{order_data.quantity}}"
+      class="form-control"
+      id="exampleInputPassword1"
+      required
+    />
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock body %}

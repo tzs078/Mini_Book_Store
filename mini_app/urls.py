@@ -15,6 +15,8 @@ urlpatterns = [
     path('book_list/',book_list , name='book_list'),
 
     path('orderList/',orderList,name='orderList'),
-    path('order_add/',order_add,name='order_add'),
+    path('order_add/<str:b_id>/',order_add,name='order_add'),
+    path('order_update/<str:o_id>/',order_update,name='order_update'),
+    path('order_delete/<str:o_id>/',order_delete,name='order_delete'),
 
 ]

@@ -18,11 +18,10 @@
         </li>
         {% endif %}
 
-        {% if request.user.role == 'Seller' %}
         <li class="nav-item">
           <a class="nav-link" href="{% url 'book_list' %}">book_list</a>
         </li>
-        {% endif %}
+        
         {% if request.user.role == 'Customer' %}
         <li class="nav-item">
           <a class="nav-link" href="{% url 'orderList' %}">orderList</a>

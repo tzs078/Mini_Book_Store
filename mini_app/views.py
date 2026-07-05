@@ -90,7 +90,7 @@ def book_list(req):
 
 
 def book_add(req):
-    book_data = Book.objects.all()
+    
     category_data = Category.objects.all()
 
     if req.method == 'POST':
@@ -109,7 +109,6 @@ def book_add(req):
         return redirect('book_list')
     
     context = {
-        'book_data' : book_data,
         'category_data' : category_data,
     }
 
@@ -125,26 +124,52 @@ def orderList(req):
     return render(req,'orderList.html',context)
 
 
-def order_add(req):
-    or_data = Book.objects.all()
-    or_data2 = Order.objects.all()
+def order_add(req,b_id):
+    order_data = Book.objects.get(id = b_id)
+
     if req.method == 'POST':
-        quantity = req.POST.get('quantity')
-        total_price = req.POST.get('total_price')
-        book = req.POST.get('book')
-        book_type = Book.objects.get(id = book)
+        quantity = int(req.POST.get('quantity'))
+
+        price = float(order_data.price)
+        to_price = quantity*price
 
         Order.objects.create(
+            customer = req.user,
             quantity = quantity,
-            total_price = total_price,
-            book = book_type,
+            total_price = to_price,
+            book = order_data,
         )
+        messages.success(req, 'Order Accepted')
         return redirect('orderList')
     context = {
-        'or_data' : or_data,
-        'or_data2' : or_data2,
+        'order_data' : order_data
     }
+    
     return render(req,'order_add.html',context)
 
+def order_update(req, o_id):
+    
+    order_data = Order.objects.get(id = o_id)
 
+    if req.method == 'POST':
+        quantity = int(req.POST.get('quantity'))
 
+        price = float(order_data.book.price)
+        to_price = quantity*price
+
+        order_data.quantity = quantity
+        order_data.total_price = to_price
+        order_data.save()
+        messages.success(req, 'Order Accepted')
+        messages.success(req, 'Order Updated')
+        return redirect('orderList')
+    
+    context = {
+        'order_data' : order_data
+    }
+    return render(req, 'order_update.html', context)
+
+def order_delete(req, o_id):
+    Order.objects.get(id = o_id).delete()
+    messages.success(req, 'Order Deleted')
+    return redirect('orderList')
